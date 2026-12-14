@@ -609,7 +609,8 @@ def create_app(db_path=None, upload_dir=None):
         m = re.match(r"^(0[1-9]|1[0-2])/(\d{2})$", exp)
         if not m:
             raise ApiError(400, "Срок действия карты укажите в формате ММ/ГГ", "validation")
-        if not re.match(r"^\d{3}$", str(data.get("card_cvv", ""))):
+        cvv = str(data.get("card_cvv", "")).strip()
+        if not re.match(r"^\d{3}$", cvv):
             raise ApiError(400, "CVV должен состоять из 3 цифр", "validation")
 
         conn = get_db()
