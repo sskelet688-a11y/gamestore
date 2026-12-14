@@ -245,7 +245,8 @@ def luhn_ok(number: str) -> bool:
 
 
 def create_app(db_path=None, upload_dir=None):
-    app = Flask(__name__, static_folder="static", static_url_path="")
+    static_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+    app = Flask(__name__, static_folder=static_dir, static_url_path="/static")
     app.json.sort_keys = False   # характеристики товара показываются в том порядке, в котором заданы
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-secret-change-me-in-production"),
@@ -379,9 +380,18 @@ def create_app(db_path=None, upload_dir=None):
         return jsonify({"error": "Внутренняя ошибка сервера", "code": "internal"}), 500
 
     # ---------- страница ----------
-    @app.get("/")
+    @app.route("/", methods=["GET"])
     def index():
         return send_from_directory(app.static_folder, "index.html")
+
+    @app.get("/art/<path:filename>")
+    @app.get("/style.css")
+    @app.get("/app.js")
+    @app.get("/banner.jpg")
+    def legacy_static(filename=None):
+        """Совместимые адреса статики для старых ссылок и клиентов."""
+        requested = filename or request.path.lstrip("/")
+        return send_from_directory(app.static_folder, requested)
 
     @app.get("/bg.jpg")
     def background_photo():
