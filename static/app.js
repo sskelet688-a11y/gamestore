@@ -535,7 +535,7 @@ async function viewCheckout() {
         <label>Номер карты</label><input name="card_number" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off" required>
         <div class="row">
           <div><label>Срок действия</label><input name="card_exp" placeholder="ММ/ГГ" maxlength="5" autocomplete="off" required></div>
-          <div><label>CVV</label><input name="card_cvv" type="password" inputmode="numeric" placeholder="•••" maxlength="3" autocomplete="off" required></div>
+          <div><label>CVV</label><input name="card_cvv" type="text" inputmode="numeric" placeholder="•••" maxlength="3" autocomplete="off" required></div>
         </div>
         <p class="hint">Реальные платежи не проводятся. Успешная оплата: <code>4242 4242 4242 4242</code> ·
           отказ банка: <code>4000 0000 0000 0002</code>. Любой срок и CVV.</p>
@@ -1187,6 +1187,14 @@ const forms = {
   },
   async checkout(f) {
     const err = document.getElementById('form-error'); err.style.display = 'none';
+    const cvvInput = f.elements.namedItem('card_cvv');
+    const cvv = cvvInput ? cvvInput.value.trim() : '';
+    if (!/^\d{3}$/.test(cvv)) {
+      err.textContent = 'CVV должен состоять из 3 цифр'; err.style.display = 'inline-block';
+      if (cvvInput) cvvInput.focus();
+      return;
+    }
+    cvvInput.value = cvv;
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
     try {
       const order = await api('/orders', { method: 'POST', body: Object.fromEntries(new FormData(f)) });
