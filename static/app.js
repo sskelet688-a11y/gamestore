@@ -36,7 +36,7 @@ const thumb = (p, extra = '') => {
   const key = artKey(p);
   if (p.image) return html`<div class="thumb photo">${extra}<img src="${p.image}" alt="${p.name}" loading="lazy"></div>`;   // фото, загруженное админом
   return ART.has(key)
-    ? html`<div class="thumb art">${extra}<img src="/art/${key}.svg" alt="" loading="lazy"></div>`
+    ? html`<div class="thumb art">${extra}<img src="/static/art/${key}.svg" alt="" loading="lazy"></div>`
     : html`<div class="thumb" style="background:linear-gradient(135deg,${GRADS[p.category_slug] || '#222,#111'})">
         ${extra}<span aria-hidden="true">${p.category_icon}</span></div>`;
 };
