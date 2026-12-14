@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> paid: успешная оплата
+  paid --> processing: админ: в сборку
+  paid --> cancelled: отмена (покупатель или админ)
+  processing --> shipped: админ: отправлен
+  processing --> cancelled: отмена админом
+  shipped --> delivered: админ: доставлен
+  delivered --> [*]
+  cancelled --> [*]: товар возвращён на склад

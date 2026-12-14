@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph Client[Браузер]
+    SPA["SPA на JavaScript<br/>index.html, app.js, style.css<br/>маршрутизация по #hash"]
+  end
+  subgraph Server[Сервер Flask - app.py]
+    direction TB
+    API["REST API /api/*<br/>JSON"]
+    AUTH["Аутентификация и роли<br/>сессия-cookie, хэш пароля"]
+    BL["Бизнес-логика<br/>корзина, заказ, оплата,<br/>статусы, склад"]
+    ERR["Единый обработчик ошибок"]
+  end
+  DB[("SQLite<br/>gamestore.db<br/>12 таблиц")]
+  SPA <-->|"fetch / JSON"| API
+  API --> AUTH --> BL
+  API --> ERR
+  BL <-->|"SQL, транзакции"| DB
+  BL -.->|имитация| PAY[["Платёжный шлюз<br/>проверка Луна, тест-карта отказа"]]

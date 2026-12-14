@@ -1,0 +1,117 @@
+erDiagram
+  USERS ||--o{ CART_ITEMS : "кладёт в корзину"
+  USERS ||--o{ ORDERS : "оформляет"
+  CATEGORIES ||--o{ PRODUCTS : "содержит"
+  PRODUCTS ||--o{ CART_ITEMS : "находится в"
+  PRODUCTS ||--o{ ORDER_ITEMS : "продан в"
+  ORDERS ||--|{ ORDER_ITEMS : "состоит из"
+  USERS ||--o{ FAVORITES : "добавляет"
+  PRODUCTS ||--o{ FAVORITES : "в избранном"
+  USERS ||--o{ PROMO_CODES : "владеет"
+  USERS ||--o{ WHEEL_SPINS : "крутит колесо"
+  PRODUCTS ||--o{ REVIEWS : "получает отзывы"
+  USERS ||--o{ REVIEWS : "пишет"
+  USERS ||--o{ NOTIFICATIONS : "получает"
+  PRODUCTS ||--o{ PRODUCT_TAGS : "помечен"
+  TAGS ||--o{ PRODUCT_TAGS : "назначен"
+  USERS {
+    int id PK
+    text email UK
+    text password_hash
+    text name
+    text role "user | admin"
+    text created_at
+  }
+  CATEGORIES {
+    int id PK
+    text slug UK
+    text name
+    text icon
+  }
+  PRODUCTS {
+    int id PK
+    int category_id FK
+    text name
+    text brand
+    text description
+    text specs "JSON"
+    int price "тенге, > 0"
+    int stock ">= 0"
+    int is_active "0 = архив"
+  }
+  CART_ITEMS {
+    int user_id PK,FK
+    int product_id PK,FK
+    int qty "> 0"
+  }
+  ORDERS {
+    int id PK
+    int user_id FK
+    text status "paid|processing|shipped|delivered|cancelled"
+    int total "к оплате, со скидкой"
+    int subtotal "до скидки"
+    int discount
+    text promo_code
+    text full_name
+    text phone
+    text address
+    text payment_last4 "только 4 цифры"
+    text created_at
+  }
+  ORDER_ITEMS {
+    int id PK
+    int order_id FK
+    int product_id FK
+    text name "снимок на момент покупки"
+    int price "снимок на момент покупки"
+    int qty
+  }
+  FAVORITES {
+    int user_id PK,FK
+    int product_id PK,FK
+  }
+  PROMO_CODES {
+    text code PK
+    int percent "1..90"
+    int user_id FK "NULL = для всех"
+    int single_use
+    text used_at
+    text expires_at
+  }
+  WHEEL_SPINS {
+    int user_id PK,FK
+    text spun_on PK "1 раз в день"
+    int percent
+    text code
+  }
+  TAGS {
+    int id PK
+    text slug UK "hit, new, deal, 4k..."
+    text name
+    text icon
+  }
+  PRODUCT_TAGS {
+    int product_id PK,FK
+    int tag_id PK,FK
+  }
+  META {
+    text key PK "seed_version"
+    text value
+  }
+
+  REVIEWS {
+    int id PK
+    int product_id FK
+    int user_id FK
+    int rating "1..5"
+    text text
+    text created_at
+  }
+  NOTIFICATIONS {
+    int id PK
+    int user_id FK
+    text text
+    text link
+    int is_read
+    text created_at
+  }
