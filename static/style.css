@@ -1,5 +1,6 @@
 :root {
   --bg: #0a0d14;
+  --bg-alt: #0c111a;
   --surface: #111622;
   --card: #111622;
   --panel: var(--surface);
@@ -24,6 +25,9 @@
   --discount-bg: #1e293b;
   --discount-text: #fff;
   --discount-border: rgba(255,255,255,.16);
+  --hero-from: #111827;
+  --hero-to: #0c111a;
+  --hero-glow: rgba(59,130,246,.13);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -544,6 +548,7 @@ body.modal-open { overflow: hidden; }
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f4f6fa;
+  --bg-alt: #f8fafc;
   --surface: #ffffff;
   --card: #ffffff;
   --panel: var(--surface);
@@ -567,6 +572,9 @@ body.modal-open { overflow: hidden; }
   --discount-bg: #1e293b;
   --discount-text: #ffffff;
   --discount-border: #1e293b;
+  --hero-from: #ffffff;
+  --hero-to: #edf3fb;
+  --hero-glow: rgba(59,130,246,.1);
 }
 
 /* Поверхности и controls используют палитру темы на всех страницах. */
@@ -628,3 +636,65 @@ html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, .strip::-webkit-sc
 :root[data-theme="light"] .thumb.art { background-color: var(--thumb-bg); }
 :root[data-theme="light"] .btn.ghost { background: #f1f5f9; border-color: var(--border); color: var(--text); }
 :root[data-theme="light"] .qv-fav.on { color: var(--text); border-color: var(--border); }
+
+/* Card spacing, product photography, and a quiet theme-aware page canvas. */
+body {
+  background: linear-gradient(145deg, var(--bg), var(--bg-alt) 76%);
+}
+body::before { display: none; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr)); }
+.similar-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.card { border-radius: 16px; box-shadow: var(--shadow); }
+.card:hover { border-color: var(--border); box-shadow: var(--shadow); }
+.card > a:first-of-type {
+  display: block;
+  margin: 12px 12px 10px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card .thumb {
+  height: 176px;
+  border-radius: inherit;
+}
+.card .thumb.photo img { object-fit: cover; }
+.card .info { padding: 0 18px 18px; gap: 8px; }
+.card .name {
+  display: -webkit-box;
+  min-height: 2.7em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+}
+.heart { top: 18px; right: 18px; }
+.cmp-btn { top: 58px; right: 18px; }
+.thumb-badges { top: 18px; left: 18px; max-width: calc(100% - 72px); }
+.thumb-badges .tag, .thumb-badges .discount-badge { flex: 0 0 auto; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  padding: 40px;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 88% 14%, var(--hero-glow), transparent 42%),
+    linear-gradient(135deg, var(--hero-from), var(--hero-to));
+}
+.hero-box {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.hero h1 { max-width: 18ch; line-height: 1.12; letter-spacing: -.025em; }
+:root[data-theme="light"] .hero { background-image:
+  radial-gradient(ellipse at 88% 14%, var(--hero-glow), transparent 42%),
+  linear-gradient(135deg, var(--hero-from), var(--hero-to)); }
+@media (max-width: 640px) {
+  .hero { min-height: 0; padding: 14px; }
+  .hero-box { padding: 20px; }
+  .card > a:first-of-type { margin: 10px 10px 8px; }
+  .card .thumb { height: 168px; }
+  .heart { top: 16px; right: 16px; }
+  .cmp-btn { top: 56px; right: 16px; }
+  .thumb-badges { top: 16px; left: 16px; }
+}
