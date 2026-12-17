@@ -245,7 +245,8 @@ def luhn_ok(number: str) -> bool:
 
 
 def create_app(db_path=None, upload_dir=None):
-    app = Flask(__name__, static_folder="static", static_url_path="")
+    static_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+    app = Flask(__name__, static_folder=static_dir, static_url_path="/static")
     app.json.sort_keys = False   # характеристики товара показываются в том порядке, в котором заданы
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-secret-change-me-in-production"),
@@ -328,7 +329,9 @@ def create_app(db_path=None, upload_dir=None):
         d["in_stock"] = d["stock"] > 0
         d["is_active"] = bool(d["is_active"])
         d["is_digital"] = d.get("category_slug") == SOFTWARE_SLUG
-        d["image"] = f"/uploads/{d['image']}" if d.get("image") else None
+        image = d.get("image")
+        d["image"] = (image if image and image.startswith("/static/")
+                      else f"/uploads/{image}" if image else None)
         old_price = d.get("old_price")
         d["old_price"] = old_price
         d["discount_percent"] = (round((old_price - d["price"]) / old_price * 100)
@@ -379,9 +382,18 @@ def create_app(db_path=None, upload_dir=None):
         return jsonify({"error": "Внутренняя ошибка сервера", "code": "internal"}), 500
 
     # ---------- страница ----------
-    @app.get("/")
+    @app.route("/", methods=["GET"])
     def index():
         return send_from_directory(app.static_folder, "index.html")
+
+    @app.get("/art/<path:filename>")
+    @app.get("/style.css")
+    @app.get("/app.js")
+    @app.get("/banner.jpg")
+    def legacy_static(filename=None):
+        """Совместимые адреса статики для старых ссылок и клиентов."""
+        requested = f"art/{filename}" if request.path.startswith("/art/") else (filename or request.path.lstrip("/"))
+        return send_from_directory(app.static_folder, requested)
 
     @app.get("/bg.jpg")
     def background_photo():
@@ -599,7 +611,8 @@ def create_app(db_path=None, upload_dir=None):
         m = re.match(r"^(0[1-9]|1[0-2])/(\d{2})$", exp)
         if not m:
             raise ApiError(400, "Срок действия карты укажите в формате ММ/ГГ", "validation")
-        if not re.match(r"^\d{3}$", str(data.get("card_cvv", ""))):
+        cvv = str(data.get("card_cvv", "")).strip()
+        if not re.match(r"^\d{3}$", cvv):
             raise ApiError(400, "CVV должен состоять из 3 цифр", "validation")
 
         conn = get_db()

@@ -1132,7 +1132,8 @@ def test_photo_upload_requires_admin(user, app):
 def test_photo_upload_rejects_non_images(admin, content, name):
     r = upload(admin, 1, content, name)
     assert r.status_code == 400 and r.json["code"] == "validation"
-    assert admin.get("/api/products/1").json["image"] is None
+    # Ошибочная загрузка не стирает назначенное сидом фото категории.
+    assert admin.get("/api/products/1").json["image"] == "/static/img/categories/gpu.jpg"
 
 
 def test_photo_type_is_detected_by_content_not_by_name(admin):

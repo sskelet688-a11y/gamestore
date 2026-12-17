@@ -875,7 +875,20 @@ OLD_PRICES = {
     "Xbox Wireless Controller": 44000,
     "H5 Flow": 58000,
 }
-SEED_VERSION = 8   # увеличивайте, когда добавляете новые начальные данные: sync_catalog запустится один раз
+SEED_VERSION = 9   # увеличивайте, когда добавляете новые начальные данные: sync_catalog запустится один раз
+
+CATEGORY_IMAGES = {
+    "gpu": "/static/img/categories/gpu.jpg",
+    "cpu": "/static/img/categories/cpu.jpg",
+    "motherboard": "/static/img/categories/motherboard.jpg",
+    "memory": "/static/img/categories/memory.jpg",
+    "console": "/static/img/categories/console.jpg",
+    "monitor": "/static/img/categories/monitor.jpg",
+    "gear": "/static/img/categories/gear.jpg",
+    "psu": "/static/img/categories/psu.jpg",
+    "case": "/static/img/categories/case.jpg",
+    "software": "/static/img/categories/software.jpg",
+}
 
 
 def sync_catalog(conn):
@@ -904,6 +917,12 @@ def sync_catalog(conn):
     for name, old_price in OLD_PRICES.items():
         conn.execute("UPDATE products SET old_price = ? WHERE name = ? AND old_price IS NULL AND price < ?",
                      (old_price, name, old_price))
+    for slug, image_path in CATEGORY_IMAGES.items():
+        conn.execute(
+            "UPDATE products SET image = ? WHERE (image IS NULL OR image = '') "
+            "AND category_id = (SELECT id FROM categories WHERE slug = ?)",
+            (image_path, slug),
+        )
     conn.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('seed_version', ?)", (str(SEED_VERSION),))
 
 

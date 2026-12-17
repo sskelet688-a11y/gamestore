@@ -98,7 +98,7 @@ label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 5px
 /* баннер: спокойная тёмная вуаль поверх static/banner.jpg */
 .hero { border-radius: 18px; padding: 36px; margin-bottom: 28px; border: 1px solid var(--line); min-height: 280px;
   display: flex; align-items: center;
-  background: linear-gradient(rgba(10, 13, 20, .72), rgba(10, 13, 20, .86)), url("/banner.jpg") center / cover no-repeat; }
+  background: linear-gradient(rgba(10, 13, 20, .72), rgba(10, 13, 20, .86)), url("/static/banner.jpg") center / cover no-repeat; }
 .hero-box { max-width: 580px; padding: 28px 30px; border-radius: 14px; border: 1px solid var(--line);
   background: rgba(17, 22, 34, .9); backdrop-filter: blur(8px); }
 .hero h1 { font-size: 34px; margin-bottom: 6px; }
@@ -220,7 +220,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted)
 /* Фоновое фото: едва заметная текстура (прозрачность 0.03) на глубоком тёмном фоне #0a0d14. */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: url("/bg.jpg") center / cover no-repeat; opacity: .03;
+  background: url("/static/bg.jpg") center / cover no-repeat; opacity: .03;
 }
 
 nav.menu a, nav.menu button.link { padding: 8px 10px; }
@@ -460,7 +460,7 @@ table.cmp.diff-only tr.same { display: none; }
   --bg: #f3f4f9; --panel: #ffffff; --panel-2: #eef0f7; --line: #d9dcea; --text: #1a1d2b; --muted: #5d6580;
   --accent: #6a4cf0; --accent-2: #0ea99d; --ok: #12935a; --warn: #b87400; --bad: #d63a4c; --shadow: 0 10px 30px rgba(40, 50, 90, .14);
 }
-:root[data-theme="light"] body::before { background: url("/bg.jpg") center / cover no-repeat; opacity: .05; }
+:root[data-theme="light"] body::before { background: url("/static/bg.jpg") center / cover no-repeat; opacity: .05; }
 :root[data-theme="light"] header.top { background: rgba(255, 255, 255, .88); }
 :root[data-theme="light"] .hero-box { background: rgba(255, 255, 255, .88); }
 :root[data-theme="light"] .heart, :root[data-theme="light"] .cmp-btn { background: rgba(255, 255, 255, .85); }
@@ -591,21 +591,21 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .btn { color: #fff; }
 .tabs a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cats a.active, .step.active, .chip.filter.active { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: var(--accent); color: var(--text); }
-.hero { background-image: linear-gradient(color-mix(in srgb, var(--bg) 76%, transparent), color-mix(in srgb, var(--bg) 88%, transparent)), url("/banner.jpg"); }
+.hero { background-image: linear-gradient(color-mix(in srgb, var(--bg) 76%, transparent), color-mix(in srgb, var(--bg) 88%, transparent)), url("/static/banner.jpg"); }
 body::before {
   z-index: 0;
   opacity: 1;
-  background-image: url('/bg.jpg');
+  background-image: url('/static/bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
 }
 body > * { position: relative; z-index: 1; }
 :root[data-theme="light"] body::before {
-  background-image: linear-gradient(rgba(244,246,250,.92), rgba(244,246,250,.92)), url('/bg.jpg');
+  background-image: linear-gradient(rgba(244,246,250,.92), rgba(244,246,250,.92)), url('/static/bg.jpg');
 }
 :root:not([data-theme="light"]) body::before {
-  background-image: linear-gradient(rgba(10,13,20,.9), rgba(10,13,20,.9)), url('/bg.jpg');
+  background-image: linear-gradient(rgba(10,13,20,.9), rgba(10,13,20,.9)), url('/static/bg.jpg');
 }
 .btn.danger:hover { background: var(--hover-bg); }
 .discount-badge { padding: 2px 6px; font-size: 11px; font-weight: 600; }
@@ -617,7 +617,7 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, .strip::-webkit-sc
 .sidebar::-webkit-scrollbar-track, .modal::-webkit-scrollbar-track, .qv-specs-wrap::-webkit-scrollbar-track { background: var(--bg); }
 html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, .strip::-webkit-scrollbar-thumb,
 .sidebar::-webkit-scrollbar-thumb, .modal::-webkit-scrollbar-thumb, .qv-specs-wrap::-webkit-scrollbar-thumb { background: #2c354d; }
-:root[data-theme="light"] .hero { background-image: linear-gradient(rgba(244,246,250,.82), rgba(244,246,250,.9)), url("/banner.jpg"); }
+:root[data-theme="light"] .hero { background-image: linear-gradient(rgba(244,246,250,.82), rgba(244,246,250,.9)), url("/static/banner.jpg"); }
 :root[data-theme="light"] .star-input input:checked ~ label,
 :root[data-theme="light"] .star-input label:hover,
 :root[data-theme="light"] .star-input label:hover ~ label { color: #64748b; }
